@@ -1,4 +1,4 @@
-import { THREE, $, el, cars, carsReady, makeCar, box, setup, stage, net, banner, nameOf, play, tone, hiss, pop, COLORS } from './common.js?v=ac36ca4f';
+import { THREE, $, el, cars, carsReady, makeCar, box, setup, stage, net, banner, nameOf, play, tone, hiss, pop, COLORS } from './common.js?v=eb27febe';
 
 const st = stage({ fov: 26, light: 0xfff4e0, ground: 0xb0552f, frame }), { scene, camera, sun, canvas } = st;
 

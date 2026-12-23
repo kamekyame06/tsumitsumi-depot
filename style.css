@@ -138,4 +138,44 @@ input{width:100%;border:2px solid #3b1f3a55;background:#fff;padding:0 14px;user-
 #report .sum{border-top:2px solid var(--ink);margin:3px 0 6px;font-size:21px}#report .won{color:var(--red);font-size:17px}
 @keyframes show{from{opacity:0;translate:0 8px}}
 @media(min-width:901px){#report{left:auto;right:24px;bottom:24px;transform:none}}
+.satei :is(#lot,#price){background:#fffc;border-radius:8px;justify-self:center;padding:0 10px}.satei #zoom{grid-column:1/-1;min-height:40px;background:#fff9;color:var(--ink)}.satei #zoom[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* ── 競馬・カート・投げ合戦 ── */
+.keiba{--ink:#1f3015;--cream:#fffdf0;--red:#c92a2a;--teal:#2f6d3a;background:linear-gradient(#8fd0ff,#dff3ff 60%)}
+.kart{--ink:#1a2140;--cream:#fff;--red:#e8402a;--teal:#2b4ec2;background:linear-gradient(#5db7ff,#bfe6ff 55%)}
+.nage{--ink:#3a2340;--cream:#fffaf0;--red:#d8432b;--teal:#6a4a8c;background:linear-gradient(#ffe9c9,#ffd0a6)}
+:is(.keiba,.kart,.nage) button{box-shadow:0 4px 0 #0005}:is(.keiba,.kart,.nage) #mute{box-shadow:none}
+:is(.keiba,.kart,.nage) #banner{bottom:auto;top:clamp(84px,19dvh,170px);font-size:24px;z-index:2}
+:is(.keiba,.kart,.nage) #pad button{height:auto;min-height:52px;font-size:17px;touch-action:none}
+:is(.keiba,.kart,.nage) #pad button small{font-size:12px;opacity:.85}
+.keiba #pad{grid-template-columns:1fr;width:min(520px,calc(100vw - 16px))}
+#betting,#racing{display:grid;gap:7px;text-align:center}#racing{grid-template-columns:1fr 1fr}#mine{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:99px;padding:4px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#field{display:grid;gap:5px}
+.keiba #field button{min-height:46px;padding:3px 10px;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 8px;text-align:left;align-items:center;background:#fffdf0;color:var(--ink);font-size:15px;touch-action:manipulation}
+.keiba #field button[aria-pressed=true]{background:#ffe27a;outline:3px solid var(--ink)}
+#field i{grid-row:1/3;font-style:normal;color:#fff;border-radius:6px;text-align:center;line-height:26px;text-shadow:0 1px 2px #0008}#field span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#field b{font-size:17px}#field small{white-space:nowrap;overflow:hidden}#field em{font-style:normal;font-size:12px;text-align:right}#field .up{color:#b3261e}#field .down{color:#2452a8}
+#bet{font-size:22px;line-height:1.2;background:#fffc;border-radius:10px}#money{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.keiba #lock,.keiba #go,.kart #ok{background:var(--red)}
+.keiba #gate{background:#e0a800;color:#1b1b1b}
+.sheet{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(460px,calc(100vw - 24px));max-height:56dvh;overflow:auto;background:var(--cream);border-radius:16px;padding:14px 18px;box-shadow:0 12px 40px #0005}
+.sheet ol{list-style:none;padding:0}.sheet li{display:flex;justify-content:space-between;gap:10px;font-size:15px}.sheet .sum{font-size:19px}.sheet .won{color:var(--red)}.sheet b{white-space:nowrap}
+.kart #pad{grid-template-columns:1fr;width:min(620px,calc(100vw - 16px))}
+#choose{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kart #cards button{padding:8px;background:#fff;color:var(--ink);font-size:13px;line-height:1.25;display:grid;gap:6px;align-content:space-between;touch-action:manipulation}.kart #cards button[aria-pressed=true]{outline:4px solid var(--red)}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:3px 6px;font-size:11px;align-items:center;text-align:left}.spec i{height:7px;border-radius:9px;background:linear-gradient(90deg,var(--teal) var(--v),#d5dbea var(--v))}
+#drive{display:grid;grid-template-columns:1fr 1fr 1.3fr 1.2fr;gap:8px}.kart #drive button{min-height:76px;padding:0 4px}.kart #drive #item{background:#e0a800;color:#1b1b1b}#drive button small{display:block}
+#pad .down{transform:translateY(3px)}.kart #drift{background:var(--red)}.kart #keys{color:var(--ink)}
+#map{position:fixed;right:10px;top:74px;width:110px;height:110px;pointer-events:none}
+#dash{position:fixed;right:16px;top:188px;text-align:right;color:#fff;text-shadow:0 2px 4px #0009;pointer-events:none;line-height:1.1}#dash b{font-size:52px;display:block}#dash b small{font-size:22px}
+.kart #dark{background:radial-gradient(circle at 50% 60%,#0000 0 12%,#04101ce8 42%)}
+.nage #pad{grid-template-columns:1fr 1fr 1.6fr;width:min(480px,calc(100vw - 24px))}.nage #mycar{grid-column:1/-1}.nage #pad button{min-height:64px}.nage #catch{background:#17804f}.nage #catch.off{opacity:.45}.nage #keys{color:var(--ink)}
+#board{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;pointer-events:none;color:#fff;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}#board b{min-width:74px;text-align:center;padding:4px 10px;background:#d8432b;border-radius:12px 0 0 12px}#board #blue{background:#2f6bff;border-radius:0 12px 12px 0}
+@media(max-width:620px){#board{top:auto;bottom:210px}}
+.yukisaki{--ink:#1c2b45;--cream:#fffdf4;--red:#e4452c;--teal:#1f6fe0;background:linear-gradient(#bfe3a0,#8fc46f)}
+.yukisaki button{box-shadow:0 4px 0 #0005}.yukisaki #mute{box-shadow:none}.yukisaki #banner{bottom:auto;top:clamp(84px,19dvh,170px);font-size:24px;z-index:2}.yukisaki #view{touch-action:none}
+.yukisaki #pad{grid-template-columns:1fr;width:min(420px,calc(100vw - 24px))}.yukisaki #pad button{height:auto;min-height:54px;background:var(--ink)}.yukisaki #pad button[aria-pressed=true]{background:#ffb300;color:var(--ink)}
+#tip{color:#fff;border-radius:99px;padding:3px 14px;justify-self:center;text-shadow:0 1px 3px #0009;font-weight:900}.yukisaki #keys{color:var(--ink)}
+.worth{position:fixed;left:0;top:0;pointer-events:none;background:#fff;color:#1c2b45;border-radius:8px;padding:0 6px;font-size:15px;line-height:1.4;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px #0005}.worth.bad{background:#c81e1e;color:#fff}.worth.gold{background:#ffd23c}
+.c-yukisaki{background:#c3b8ff}
+.c-keiba{background:#bfe39a}.c-kart{background:#9cc4ff}.c-nage{background:#ffc79e}
 .c-toso{background:#ffb3cd}.c-wash{background:#a8dcff}.c-satei{background:#ffe9b8}

@@ -1,5 +1,6 @@
 // ゲーム集の共通部分: 部屋の画面、通信、効果音、車両モデル
 import * as THREE from 'three';
+import { facesBack } from './core.js?v=eb27febe';
 export { THREE };
 export const $ = id => document.getElementById(id);
 export const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
@@ -35,9 +36,9 @@ export function geometry(v) {
   return geos.get(v);
 }
 /** 車両 1 両。userData.turn を y 回転させると前後の向きが変わる */
-export function makeCar(v, { gold = false, size = 1 } = {}) {
+export function makeCar(v, { gold = false, size = 1, forward = false } = {}) {
   const o = new THREE.Group(), turn = o.userData.turn = new THREE.Group();
-  turn.scale.setScalar(size); o.add(turn);
+  turn.scale.setScalar(size); if (forward && facesBack(cars[v].id)) turn.rotation.y = Math.PI; o.add(turn);
   geometry(v).then(g => { const m = new THREE.Mesh(g, gold ? goldPaint : paintOf(v)); m.castShadow = m.receiveShadow = true; turn.add(m); }).catch(() => {});
   return o;
 }

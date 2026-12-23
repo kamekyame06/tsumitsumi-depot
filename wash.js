@@ -1,5 +1,5 @@
-import { THREE, $, el, cars, carsReady, setup, stage, net, banner, nameOf, play, tone, hiss, pop, COLORS } from './common.js?v=ac36ca4f';
-import { skin, grid, touch } from './surface.js?v=ac36ca4f';
+import { THREE, $, el, cars, carsReady, setup, stage, net, banner, nameOf, play, tone, hiss, pop, COLORS } from './common.js?v=eb27febe';
+import { skin, grid, touch } from './surface.js?v=eb27febe';
 
 const SIZE = [[96, 40], [96, 40], [96, 24]], st = stage({ fov: 24, light: 0xffffff, ground: 0x7fb0c4, frame }), { scene, camera, sun, canvas } = st;
 const holder = new THREE.Group(); scene.add(holder);

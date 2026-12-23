@@ -1,5 +1,5 @@
 // 車両の表面に、マス目の絵（塗装・汚れ）を重ねる。面の決め方はサーバーの grid.js と同じ
-import { THREE, geometry, cars } from './common.js?v=ac36ca4f';
+import { THREE, geometry, cars } from './common.js?v=eb27febe';
 export const depthOf = g => { const p = g.attributes.position.array; let d = 0; for (let i = 2; i < p.length; i += 3) d = Math.max(d, Math.abs(p[i])); return d * 2; };
 export const grid = (nx, ny, srgb) => { const t = new THREE.DataTexture(new Uint8Array(nx * ny * 4), nx, ny); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
 /** code: diffuseColor を書きかえる GLSL。sP 位置、sN 向き、sSize 車両の幅・高さ・奥行きが使える */

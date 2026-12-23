@@ -1,5 +1,5 @@
-import { THREE, $, el, cars, carsReady, makeCar, box, setup, stage, net, banner, nameOf, play, tone, hiss, pop, COLORS } from './common.js?v=ac36ca4f';
-import { skin, grid, touch } from './surface.js?v=ac36ca4f';
+import { THREE, $, el, cars, carsReady, makeCar, box, setup, stage, net, banner, nameOf, play, tone, hiss, pop, COLORS } from './common.js?v=eb27febe';
+import { skin, grid, touch } from './surface.js?v=eb27febe';
 
 const NX = 128, NY = 48, st = stage({ fov: 24, light: 0xffffff, ground: 0x99a4b5, frame }), { scene, camera, sun, canvas } = st;
 box(60, 0.3, 14, 0xc9ced8, 0, -1.05, 0, scene);
@@ -16,10 +16,10 @@ async function newLesson(s) {
   real = makeCar(s.v); scene.add(real); size = { w: cars[s.v].w, h: cars[s.v].h, d: 1 }; palette();
   const m = await skin(s.v, { paintMap: { value: tex } }, `
     { vec4 q = texture2D(paintMap, vec2(sP.x / sSize.x + .5, sP.y / sSize.y + .5));
-      if (sP.z > 0. && q.a > .5) diffuseColor.rgb = q.rgb; else if ((sP.z <= 0. || sP.y / sSize.y > -.26) && dot(vColor.rgb, vec3(.33)) > .03) diffuseColor.rgb = vec3(.62); }`).catch(() => null);
+      if (sP.z > 0. && q.a > .75) diffuseColor.rgb = q.rgb; else if ((sP.z <= 0. || q.a < .25) && dot(vColor.rgb, vec3(.33)) > .03) diffuseColor.rgb = vec3(.62); }`).catch(() => null);
   if (my !== builds || !m) return; blank = m; size.d = m.userData.depth; blank.visible = false; scene.add(blank);
 }
-function draw() { const d = tex.image.data; for (let i = 0; i < G.length; i++) { const c = G[i] ? pal[G[i] - 1] : [206, 208, 214]; d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = mask[i] === '1' ? 255 : 0; } tex.needsUpdate = true; }
+function draw() { const d = tex.image.data; for (let i = 0; i < G.length; i++) { const c = G[i] ? pal[G[i] - 1] : [206, 208, 214]; d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = mask[i] === '1' ? 255 : mask[i] === '2' ? 128 : 0; } tex.needsUpdate = true; }
 function palette() { $('colors').replaceChildren(...pal.map((c, i) => { const b = el('button'); b.type = 'button'; b.style.background = rgb(c); b.setAttribute('aria-label', `色${i + 1}`); b.setAttribute('aria-pressed', String(color === i + 1)); b.onclick = () => { color = i + 1; palette(); play('tick'); }; return b; })); }
 function dab(cx, cy, r, c) { for (let y = Math.max(0, Math.ceil(cy - r)); y <= Math.min(NY - 1, cy + r); y++) for (let x = Math.max(0, Math.ceil(cx - r)); x <= Math.min(NX - 1, cx + r); x++) if (Math.hypot(x - cx, y - cy) <= r) G[y * NX + x] = mask[y * NX + x] === '1' ? c : 0; dirty = true; }
 const sendGrid = () => { dirty = false; sentAt = performance.now(); net.send({ t: 'grid', round: net.S.round, d: G.join('') }); };

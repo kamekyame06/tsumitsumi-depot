@@ -102,3 +102,40 @@ input{width:100%;border:2px solid #3b1f3a55;background:#fff;padding:0 14px;user-
 .menu nav h2{font-size:25px}.menu nav small{font-size:14px;margin-top:6px}
 .c-tsuri{background:#8fe3e6}.c-bun{background:#ff9d6b}.c-tsumi{background:#e9b3cf}
 #dark:not([hidden])~#hud #clock{color:var(--cream)}
+
+/* ── 塗装・洗車・査定 ── */
+.toso{--ink:#23283a;--cream:#fff;--red:#d92b6a;--teal:#3d4a6b;background:linear-gradient(#eef1f6,#d5dbe6)}
+.wash{--ink:#083344;--cream:#f2fdff;--red:#d9480f;--teal:#0b7285;background:linear-gradient(#d5f6ff,#6cc7dd)}
+.satei{--ink:#3a2413;--cream:#fff9ea;--red:#c8321f;--teal:#6b4a2b;background:radial-gradient(circle at 50% 38%,#ffefc4,#e2a955)}
+:is(.toso,.wash,.satei) button{box-shadow:0 4px 0 #0005}:is(.toso,.wash,.satei) #mute{box-shadow:none}
+:is(.toso,.wash,.satei) #banner{bottom:auto;top:clamp(84px,17dvh,150px);font-size:24px;z-index:2}
+:is(.toso,.wash,.satei) #pad button{height:auto;min-height:52px;font-size:16px}
+:is(.toso,.wash,.satei) #pad button small{font-size:12px;opacity:.85;margin-bottom:3px}
+.toso #pad{grid-template-columns:repeat(3,1fr);width:min(480px,calc(100vw - 24px))}
+#colors{grid-column:1/-1;display:flex;gap:8px}
+#pad #colors button{flex:1;min-width:0;border:3px solid #fff}#pad #colors button[aria-pressed=true]{outline:4px solid var(--ink);transform:translateY(-4px)}
+.toso #ruler[aria-pressed=true]{background:var(--red)}
+.toso #bomb{grid-column:1/-1;background:var(--red)}
+#gallery{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:min(900px,calc(100vw - 24px));max-height:42dvh;overflow:auto}
+#gallery figure{background:color-mix(in srgb,var(--c) 25%,#fff);border-radius:12px;padding:8px;width:min(260px,46%)}
+#gallery canvas{width:100%;display:block;border-radius:6px;image-rendering:pixelated}
+#gallery figcaption{display:flex;justify-content:space-between;gap:8px;font-size:15px}#gallery span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wash #pad{grid-template-columns:repeat(3,1fr);width:min(460px,calc(100vw - 24px))}
+#water{grid-column:1/-1;height:18px;border-radius:99px;background:#04192866;overflow:hidden;border:2px solid #fff}
+#water i{display:block;height:100%;background:#25b4ff;transform-origin:left}#water.hot i{background:#ff5a36}
+.wash #mud{background:#7a4a22}#mud.off{opacity:.5}
+.wash #keys{color:var(--ink)}#dirtleft{font-size:15px}
+#mudface{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 30% 40%,#4d2b12 0 24%,#0000 25%),radial-gradient(circle at 68% 34%,#5a3417 0 27%,#0000 28%),radial-gradient(circle at 52% 62%,#46260f 0 32%,#0000 33%),#4d2b1299}
+.satei #pad{grid-template-columns:repeat(4,1fr);gap:8px;width:min(480px,calc(100vw - 24px));text-align:center}
+#lot{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#price,#bid,.satei #lock,#guide{grid-column:1/-1}
+#guide{list-style:none;padding:4px;display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;background:#fff9;border-radius:10px}
+#bid{font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.satei #lock{background:var(--red)}
+#report{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));max-height:58dvh;overflow:auto;background:var(--cream);border-radius:16px;padding:14px 18px;box-shadow:0 12px 40px #3a241366}
+#report h2{font-size:18px}#report ol{list-style:none;padding:0}
+#report li{display:flex;justify-content:space-between;gap:10px;animation:show .25s both;font-size:15px}#report b{text-align:right;font-variant-numeric:tabular-nums}
+#report .sum{border-top:2px solid var(--ink);margin:3px 0 6px;font-size:21px}#report .won{color:var(--red);font-size:17px}
+@keyframes show{from{opacity:0;translate:0 8px}}
+@media(min-width:901px){#report{left:auto;right:24px;bottom:24px;transform:none}}
+.c-toso{background:#ffb3cd}.c-wash{background:#a8dcff}.c-satei{background:#ffe9b8}

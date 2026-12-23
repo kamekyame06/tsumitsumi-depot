@@ -1,4 +1,4 @@
-import { THREE, $, el, cars, carsReady, makeCar, box, setup, stage, net, banner, nameOf, play, tone, hiss, pop, COLORS } from './common.js?v=8c8b5f80';
+import { THREE, $, el, cars, carsReady, makeCar, box, setup, stage, net, banner, nameOf, play, tone, hiss, pop, COLORS } from './common.js?v=ac36ca4f';
 
 const K = 0.6, HALF = 8, TOP = 1.2, BOTTOM = -13.6;
 const EVENTS = { reverse: '全線 逆走！', dark: '停電！', gold: '金の車両が来た！', boots: '長ぐつ大量発生！', rush: '終電ラッシュ！ 点が2倍' };

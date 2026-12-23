@@ -75,12 +75,12 @@ export function hiss(freq, q, vol, len, delay = 0) {
   s.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
   s.connect(f).connect(env(vol, t, len)); s.start(t, Math.random() * 0.4); s.stop(t + len + 0.02);
 }
-const BASE = {
+const COMMON_SOUNDS = {
   start() { tone('square', 1500, 1580, 0.07, 0.5); tone('square', 1535, 1615, 0.07, 0.5); hiss(3000, 1, 0.08, 0.45); },
   tick() { tone('square', 1200, 1100, 0.06, 0.05); },
   over() { [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, 0.28, 0.35, i * 0.13)); },
 };
-let sounds = BASE;
+let sounds = COMMON_SOUNDS;
 export function play(name, arg) { if (audio?.state === 'running' && !muted) sounds[name]?.(arg); }
 
 // ───────── 部屋の画面と通信 ─────────
@@ -141,7 +141,7 @@ function handle(m) {
 
 /** 画面を組み立てる。opt: game, title, lead, how[], pad(HTML), side(HTML), solo, max, sounds, state(s,old), message(m), result(s), reset() */
 export function setup(o) {
-  opt = o; sounds = { ...BASE, ...o.sounds };
+  opt = o; sounds = { ...COMMON_SOUNDS, ...o.sounds };
   document.body.insertAdjacentHTML('beforeend', `
 <header id="hud" hidden><ol id="players"></ol><div id="side">${o.side || ''}<button id="mute" type="button" aria-label="効果音"></button></div></header>
 <p id="banner" role="status" hidden></p>

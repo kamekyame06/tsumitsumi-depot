@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>つみつみ車両基地</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="ゲーム画面"></canvas>
+
+<header id="hud" hidden>
+  <ol id="players"></ol>
+  <div id="side"><div id="tally"><b id="count">0</b><span>両</span></div><button id="mute" type="button" aria-label="効果音">音あり</button></div>
+</header>
+
+<p id="banner" role="status" hidden></p>
+
+<footer id="pad" hidden>
+  <div id="timer"><i></i></div>
+  <button id="left" aria-label="左に回す">↺<small>回す</small></button>
+  <button id="flip" aria-label="前後を反転">⇄<small>反転</small></button>
+  <button id="go">おろす</button>
+  <button id="right" aria-label="右に回す">↻<small>回す</small></button>
+  <p id="keys">ドラッグで移動、ホイールかQ・Eで回転、Fで反転、スペースでおろす</p>
+</footer>
+
+<section id="lobby">
+  <h1>つみつみ<br>車両基地</h1>
+  <p>電車を順番に積み上げて、ホームから落とした人の負け。</p>
+  <form id="form">
+    <label for="name">名前</label>
+    <input id="name" maxlength="12" autocomplete="nickname" placeholder="ななし">
+    <label for="code">合言葉（部屋に入るとき）</label>
+    <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABCDE">
+    <div class="row"><button type="submit" id="enter">部屋に入る</button><button type="button" id="make">部屋を作る</button></div>
+  </form>
+  <p id="error" role="alert"></p>
+</section>
+
+<section id="wait" hidden>
+  <h2 id="result"></h2>
+  <p id="invite">合言葉 <b id="roomcode"></b></p>
+  <input id="link" readonly aria-label="招待リンク">
+  <div class="row"><button id="copy">リンクをコピー</button><button id="start">はじめる</button></div>
+  <p id="hint"></p>
+</section>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>

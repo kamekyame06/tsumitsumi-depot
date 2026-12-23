@@ -3,51 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>つみつみ車両基地</title>
+<title>電車クソゲー集</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
-<body>
-<canvas id="view" aria-label="ゲーム画面"></canvas>
-
-<header id="hud" hidden>
-  <ol id="players"></ol>
-  <div id="side"><div id="tally"><b id="count">0</b><span>両</span></div><button id="mute" type="button" aria-label="効果音">音あり</button></div>
-</header>
-
-<p id="banner" role="status" hidden></p>
-
-<footer id="pad" hidden>
-  <div id="timer"><i></i></div>
-  <button id="left" aria-label="左に回す">↺<small>回す</small></button>
-  <button id="flip" aria-label="前後を反転">⇄<small>反転</small></button>
-  <button id="go">おろす</button>
-  <button id="right" aria-label="右に回す">↻<small>回す</small></button>
-  <p id="keys">ドラッグで移動、ホイールかQ・Eで回転、Fで反転、スペースでおろす</p>
-</footer>
-
-<section id="lobby">
-  <h1>つみつみ<br>車両基地</h1>
-  <p>電車を順番に積み上げて、ホームから落とした人の負け。</p>
-  <form id="form">
-    <label for="name">名前</label>
-    <input id="name" maxlength="12" autocomplete="nickname" placeholder="ななし">
-    <label for="code">合言葉（部屋に入るとき）</label>
-    <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABCDE">
-    <div class="row"><button type="submit" id="enter">部屋に入る</button><button type="button" id="make">部屋を作る</button></div>
-  </form>
-  <p id="error" role="alert"></p>
-</section>
-
-<section id="wait" hidden>
-  <h2 id="result"></h2>
-  <p id="invite">合言葉 <b id="roomcode"></b></p>
-  <input id="link" readonly aria-label="招待リンク">
-  <div class="row"><button id="copy">リンクをコピー</button><button id="start">はじめる</button></div>
-  <p id="hint"></p>
-</section>
-
-<script type="module" src="game.js"></script>
+<body class="menu">
+<main>
+  <h1>電車クソゲー集</h1>
+  <p>身内で集まって、電車でくだらない勝負をする場所。</p>
+  <nav>
+    <a href="tsuri.html" class="c-tsuri">
+      <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M0 34q12-8 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0V110H0z" fill="#0f5d86"/><path d="M100 0v44" stroke="#fffbe8" stroke-width="2"/><path d="M90 56v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#ff5a36" stroke-width="7"/><g id="t"><rect x="62" y="60" width="76" height="22" rx="6" fill="#ffc21a"/><path d="M68 65h12v8H68zM84 65h12v8H84zM100 65h12v8h-12zM116 65h16v8h-16z" fill="#12303f"/><circle cx="76" cy="84" r="5" fill="#12303f"/><circle cx="124" cy="84" r="5" fill="#12303f"/></g></svg>
+      <h2>ガタゴト釣り堀</h2><p>泳ぐ電車を磁石で釣って連結。横取りあり</p><small>1〜8人　90秒　全員同時</small></a>
+    <a href="bunmawashi.html" class="c-bun">
+      <svg viewBox="0 0 200 110" aria-hidden="true"><g stroke="#2b2540" stroke-width="3" stroke-dasharray="5 3"><path d="M58 14 80 40"/><path d="M146 12 124 44"/></g><circle cx="58" cy="12" r="7" fill="#fff"/><circle cx="146" cy="10" r="7" fill="#fff"/><g transform="translate(80 40) rotate(38)"><rect width="66" height="20" y="-10" rx="5" fill="#2f7bff"/><path d="M8-5h10v7H8zM22-5h10v7H22zM36-5h10v7H36z" fill="#fff"/></g><g transform="translate(124 44) rotate(128)"><rect width="66" height="20" y="-10" rx="5" fill="#1fb36b"/><path d="M8-5h10v7H8zM22-5h10v7H22zM36-5h10v7H36z" fill="#fff"/></g><path d="M100 60l5 12 13-3-8 10 9 9-13-1-4 13-6-12-13 4 7-11-10-8 13-1z" fill="#ffe14a"/></svg>
+      <h2>ぶんまわし鉄道</h2><p>鎖でつるした電車を振り回して激突</p><small>1〜6人　3勝で優勝</small></a>
+    <a href="tsumitsumi.html" class="c-tsumi">
+      <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M50 92h100v18H50z" fill="#1d6b70"/><path d="M50 88h100v6H50z" fill="#fff4df"/><rect x="62" y="68" width="74" height="19" rx="5" fill="#e2473a"/><rect x="70" y="48" width="74" height="19" rx="5" fill="#2f7bff" transform="rotate(-4 107 57)"/><rect x="58" y="27" width="74" height="19" rx="5" fill="#ffc21a" transform="rotate(7 95 36)"/></svg>
+      <h2>つみつみ車両基地</h2><p>順番に積んで、落とした人の負け</p><small>1〜8人　順番制</small></a>
+  </nav>
+  <p id="note" hidden>招待リンクから開いてください（サーバーの住所が入っていません）</p>
+</main>
+<script>
+// 中継の住所（# のあと）を、それぞれのゲームへ引き継ぐ
+const m = /^#([a-z0-9-]+\.trycloudflare\.com)(?:\/([a-z]{5}))?\/?$/i.exec(location.hash);
+if (m) for (const a of document.querySelectorAll('nav a')) a.hash = m[1] + (m[2] ? '/' + m[2] : '');
+document.getElementById('note').hidden = !!m || !location.hostname.endsWith('.github.io');
+</script>
 </body>
 </html>
